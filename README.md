@@ -7,14 +7,16 @@ Portage non officiel et gratuit de *Reigns*, le jeu de cartes de Nerial édité 
 *Les captures, faites sur une vraie PS Vita, seront ajoutées dans [docs/captures](docs/captures). Images du jeu © Nerial, Devolver Digital.*
 
 ## Ce qui marche
-- Tout le jeu : les cartes, les règnes, les duels, les effets, le donjon et les fins.
+- Le jeu du début à la fin : les cartes, les règnes, les duels, les effets, le donjon et les fins.
 - La musique, les bruitages et les voix.
 - Le tactile et les boutons, y compris dans les menus.
 - Les 12 langues du jeu. Il démarre dans celle de la console.
 - La sauvegarde automatique, à chaque carte. À la relance, vous retrouvez la même carte.
 - 63 trophées, avec le greffon NoTrpDrm (voir plus bas).
 
-Le classement en ligne du jeu mobile n'existe pas sur PS Vita. En français, quelques traductions fautives du jeu mobile sont corrigées.
+En français, quelques traductions fautives du jeu mobile sont corrigées.
+
+Ce qui manque par rapport au jeu mobile : la vidéo d'avertissement au démarrage, le halo lumineux de la visite du diable, quelques filtres sonores et le classement en ligne.
 
 ## Installation
 **Aucun fichier du jeu n'est fourni.** Il faut votre propre copie de *Reigns* pour Android, **version 2.0.88**, sous forme d'APK. Sans elle, le portage affiche un message et s'arrête là.
