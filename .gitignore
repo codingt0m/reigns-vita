@@ -1,0 +1,7 @@
+# Données du jeu et fichiers générés : jamais versionnés
+build/
+*.apk
+*.vpk
+*.pak
+*.unity3d
+*.resource

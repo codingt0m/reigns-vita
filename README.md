@@ -1,0 +1,96 @@
+# Reigns (PS Vita) – Portage non officiel
+
+Portage non officiel et gratuit de *Reigns*, le jeu de cartes de Nerial édité par Devolver Digital, pour PS Vita. Le jeu ne tourne pas dans un émulateur : son moteur a été réécrit pour la console, et il lit les images, les sons et les textes de **votre** copie Android.
+
+**Version 1.0** : le jeu a été testé sur une vraie PS Vita (rendu, son, tactile, boutons, sauvegarde, menus, trophées). La nouveauté de cette version, l'installation à partir de votre APK, a été testée sur PC et dans l'émulateur Vita3K, **pas encore sur console**. Si vous voyez un défaut, signalez-le.
+
+*Les captures, faites sur une vraie PS Vita, seront ajoutées dans [docs/captures](docs/captures). Images du jeu © Nerial, Devolver Digital.*
+
+## Ce qui marche
+- Tout le jeu : les cartes, les règnes, les duels, les effets, le donjon et les fins.
+- La musique, les bruitages et les voix.
+- Le tactile et les boutons, y compris dans les menus.
+- Les 12 langues du jeu. Il démarre dans celle de la console.
+- La sauvegarde automatique, à chaque carte. À la relance, vous retrouvez la même carte.
+- 63 trophées, avec le greffon NoTrpDrm (voir plus bas).
+
+Le classement en ligne du jeu mobile n'existe pas sur PS Vita. En français, quelques traductions fautives du jeu mobile sont corrigées.
+
+## Installation
+**Aucun fichier du jeu n'est fourni.** Il faut votre propre copie de *Reigns* pour Android, **version 2.0.88**, sous forme d'APK. Sans elle, le portage affiche un message et s'arrête là.
+
+Il faut aussi une PS Vita avec HENkaku ou h-encore, [VitaShell](https://github.com/TheOfficialFloW/VitaShell), et `libshacccg.suprx` dans `ur0:data/`, comme pour la plupart des portages.
+
+1. Vérifiez votre APK. Ouvrez-le avec 7-Zip, allez dans `assets/bin/Data` et comparez ces trois fichiers :
+
+   | Fichier | Taille | CRC32 |
+   |---|---|---|
+   | `data.unity3d` | 18 404 701 octets | `4FB19BBF` |
+   | `sharedassets0.resource` | 36 171 237 octets | `B196493C` |
+   | `resources.resource` | 9 969 472 octets | `DBE18E11` |
+
+   La taille de l'APK entier n'est pas donnée : elle peut changer d'une copie à l'autre, même avec un contenu identique.
+2. Téléchargez `Reigns-Vita-v1.0.0.vpk` dans les [Releases](../../releases) et installez-le avec VitaShell.
+3. Copiez votre APK dans `ux0:data/Reigns/` (créez le dossier s'il n'existe pas). Son nom n'a pas d'importance. Si votre copie est en plusieurs fichiers `.apk`, copiez-les tous.
+4. Gardez 80 Mo libres sur la carte mémoire, puis lancez le jeu. Au premier démarrage, il prépare ses données et affiche l'avancement. Il ne le fait qu'une fois.
+5. Quand le jeu a démarré, vous pouvez supprimer l'APK de la console.
+
+Si quelque chose manque, l'écran le dit : APK absent, mauvaise version, copie incomplète ou carte pleine. Corrigez, puis appuyez sur Croix pour réessayer.
+
+### Trophées
+Ils demandent le greffon [NoTrpDrm](https://github.com/Rinnegatamante/NoTrpDrm). Sans lui, le jeu fonctionne, mais sans trophées.
+
+1. Copiez `NoTrpDrm.suprx` dans `ur0:tai/`.
+2. Ajoutez la ligne `ur0:tai/NoTrpDrm.suprx` sous `*main` dans `ur0:tai/config.txt`.
+3. Redémarrez la console, puis lancez le jeu.
+
+Les trophées ont été testés sur la console et fonctionnent. Leurs icônes et leurs textes ont été refaits pour cette version : cette nouvelle liste s'installe dans l'émulateur, elle est à retester sur console.
+
+## Commandes
+| | En jeu | Dans les menus |
+|---|---|---|
+| **Tactile** | Glisser la carte à gauche ou à droite ; toucher les jauges ouvre le menu | Toucher, faire glisser les listes |
+| **← →** ou stick gauche | Incliner la carte ; un second appui valide | Se déplacer, régler |
+| **↑ ↓** | | Se déplacer, faire défiler |
+| **Croix** | Valider la réponse | Valider |
+| **Rond** | Remettre la carte au centre | Fermer |
+| **START** | Ouvrir le menu | Fermer le menu |
+| **L / R** | | Changer d'onglet |
+
+Les volumes, les voix, la langue et la remise à zéro de la partie sont dans les paramètres.
+
+## Construction
+Il faut le [VitaSDK](https://vitasdk.org), avec la variable `VITASDK` définie, et CMake. Aucun fichier du jeu n'est nécessaire.
+
+```
+cmake -S . -B build
+cmake --build build
+```
+
+Le paquet est `build/Reigns-Vita.vpk`.
+
+## Signaler une erreur
+Ouvrez une [issue](../../issues) avec ce que vous faisiez et, si possible, une photo de l'écran. Joignez `ux0:data/Reigns/journal.txt` : il indique où le démarrage s'est arrêté. Ne joignez jamais votre APK ni le dossier `jeu`.
+
+## Crédits
+- ***Reigns*** : Nerial, édité par Devolver Digital. Si vous n'avez pas le jeu, achetez-le.
+- **Portage** : codingt0m, avec l'aide d'une IA (Claude).
+- **Bibliothèques** : [VitaSDK](https://vitasdk.org), [vitaGL et vitaShaRK](https://github.com/Rinnegatamante) de Rinnegatamante, SDL2, et les bibliothèques [stb](https://github.com/nothings/stb) de Sean Barrett.
+- **Trophées** : NoTrpDrm, de Rinnegatamante.
+- **Sons** : tables d'en-têtes Vorbis de [vgmstream](https://github.com/vgmstream/vgmstream).
+- **Police** des écrans d'installation : [Alegreya](https://github.com/huertatipografica/Alegreya), sous licence SIL Open Font License.
+
+L'icône, le fond et les trophées sont des dessins originaux.
+
+## Pour les curieux
+- `src/import/` : la lecture de l'APK et la préparation des données ;
+- `src/core/` : les règles du jeu ;
+- `src/engine/` : l'affichage, le texte et le son ;
+- `src/game/` : les écrans, les menus et les trophées ;
+- `donnees/` et `vita/` : les fichiers livrés dans le VPK.
+
+## Licence
+Le code de ce dépôt est sous licence MIT (voir [LICENSE](LICENSE)). Elle ne couvre ni le jeu, ses images, ses sons et ses textes, ni les captures. Les bibliothèques et la police gardent leurs propres licences (voir [LICENCES.md](LICENCES.md)).
+
+## Avertissement
+Projet de fan, sans lien avec Nerial ni Devolver Digital. Ce portage est gratuit et ne doit pas être vendu. Merci de ne pas distribuer les fichiers du jeu : ni l'APK, ni les données préparées, ni un VPK qui les contiendrait.
