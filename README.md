@@ -54,7 +54,7 @@ Ils demandent le greffon [NoTrpDrm](https://github.com/Rinnegatamante/NoTrpDrm).
 2. Ajoutez la ligne `ur0:tai/NoTrpDrm.suprx` sous `*main` dans `ur0:tai/config.txt`.
 3. Redémarrez la console, puis lancez le jeu.
 
-Les trophées ont été testés sur la console et fonctionnent. Leurs icônes et leurs textes ont été refaits pour cette version : la console reconnaît le nouveau pack, mais le déblocage d'un trophée avec cette liste reste à retester.
+Les trophées ont été testés sur la console et fonctionnent. Leurs icônes et leurs textes ont été refaits pour cette version : cette nouvelle liste s'installe dans l'émulateur, elle est à retester sur console.
 
 ## Commandes
 | | En jeu | Dans les menus |
