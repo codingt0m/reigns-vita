@@ -2,7 +2,7 @@
 
 Portage non officiel et gratuit de *Reigns*, le jeu de cartes de Nerial édité par Devolver Digital, pour PS Vita. Le jeu ne tourne pas dans un émulateur : son moteur a été réécrit pour la console, et il lit les images, les sons et les textes de **votre** copie Android.
 
-**Version 1.0** : le jeu a été testé sur une vraie PS Vita (rendu, son, tactile, boutons, sauvegarde, menus, trophées). La nouveauté de cette version, l'installation à partir de votre APK, a été testée sur PC et dans l'émulateur Vita3K, **pas encore sur console**. Si vous voyez un défaut, signalez-le.
+**Version 1.0** : **le jeu a été joué et testé sur une vraie PS Vita**, au fil de plusieurs séances : rendu, son, tactile, boutons, sauvegarde, menus et trophées. Il y tourne à 60 images par seconde. Seule l'installation à partir de votre APK, ajoutée ensuite, n'a été testée que sur PC et dans l'émulateur Vita3K. Si vous voyez un défaut, signalez-le.
 
 *Les captures, faites sur une vraie PS Vita, seront ajoutées dans [docs/captures](docs/captures). Images du jeu © Nerial, Devolver Digital.*
 
