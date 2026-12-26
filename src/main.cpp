@@ -162,21 +162,21 @@ void connectSound(reigns::Pres& pres, reigns::JukeBox& box, reigns::Audio& audio
   };
 }
 
-// Icône, fond et bouton de la bulle : ceux composés avec les dessins du jeu remplacent les dessins du paquet, dans
-// la copie que lit l'écran d'accueil et dans le dossier de l'application (relu si la base de données est refaite).
+// Icône, fond et bouton de la bulle : les images composées avec les dessins du jeu remplacent ceux du paquet dans la
+// copie que lit l'écran d'accueil. Vérifié à chaque lancement : une mise à jour remet les dessins du paquet.
 void dressBubble() {
   int done = 0;
-  for (const char* root : {"ur0:appmeta/RGNS00001/", "ux0:app/RGNS00001/sce_sys/"})
-    for (const char* name : {"icon0.png", "bg.png", "startup.png"}) {
-      const std::string image = reigns::readWholeFile(kDataDir + reigns::Prepare::kBubble + "/" + name);
-      const std::string to = std::string(root) + (std::strcmp(name, "icon0.png") ? "livearea/contents/" : "") + name;
-      FILE* f = image.empty() ? nullptr : std::fopen(to.c_str(), "r+b");  // seulement s'il existe déjà
-      if (f) std::fclose(f);
-      if (!f || !(f = std::fopen(to.c_str(), "wb"))) continue;
-      if (std::fwrite(image.data(), 1, image.size(), f) == image.size()) done++;
-      std::fclose(f);
-    }
-  note("bulle : " + std::to_string(done) + " images sur 6");
+  for (const char* name : {"icon0.png", "bg.png", "startup.png"}) {
+    const std::string to = std::string("ur0:appmeta/RGNS00001/") + (std::strcmp(name, "icon0.png") ? "livearea/contents/" : "") + name;
+    const std::string image = reigns::readWholeFile(kDataDir + reigns::Prepare::kBubble + "/" + name);
+    const std::string current = reigns::readWholeFile(to);
+    if (image.empty() || current.empty() || image == current) continue;
+    FILE* f = std::fopen(to.c_str(), "wb");
+    if (!f) continue;
+    if (std::fwrite(image.data(), 1, image.size(), f) == image.size()) done++;
+    std::fclose(f);
+  }
+  if (done) note("bulle : " + std::to_string(done) + " images changées");
 }
 
 // Une partie, jusqu'au changement de langue ou à la réinitialisation, qui relancent le programme.
@@ -297,7 +297,7 @@ int main() {
          : down & SCE_CTRL_CIRCLE ? reigns::InstallScreen::Quit : reigns::InstallScreen::None;
   };
   if (screen.run()) {
-    if (screen.prepared) dressBubble();
+    dressBubble();
     play(gfx, screen, systemLang);
   }
   sceKernelExitProcess(0);

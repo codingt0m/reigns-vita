@@ -173,7 +173,6 @@ bool InstallScreen::run() {
     auto say = [&](const std::string& s, float gap = 6) { page.push_back({s, 18, kText, gap}); };
     try {
       p.run();
-      prepared = true;
       return true;
     } catch (const ImportError& e) {
       if (log) log("erreur " + std::to_string((int)e.kind) + " " + e.detail);

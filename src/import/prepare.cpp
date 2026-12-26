@@ -447,33 +447,18 @@ struct Converter {
     return s;
   }
 
-  // Écran de préparation, écran de chargement et bulle : faits en premier, pour être affichés aussitôt
-  void artwork() {
-    Artwork art;
-    struct { const char* name; Drawing* to; } wanted[] = {
-        {"bg_pc2", &art.night}, {"final_loop", &art.stag}, {"svg_classic_back", &art.back}, {"ui_reigns_logo", &art.logo}};
+  // Écran de préparation, écran de chargement et bulle : faits aussitôt les dessins lus, pour être affichés au plus tôt
+  void artwork(Artwork& art) {
     for (auto& kv : files)
-      for (auto& o : kv.second->objects) {
-        if (o.classId == FontId) {
-          Json f = kv.second->read(o, "Font");
-          if (f["m_Name"].str() == "OCRAStd") writeFile(p.outDir + Prepare::kTitleFont, f["m_FontData"].str());
-        }
-        if (o.classId != MonoBehaviour || scripts[scriptOf(*kv.second, o)] != "SVGAsset") continue;
-        Json s = kv.second->read(o, "SVGAsset");
-        for (auto& w : wanted) {
-          if (s["m_Name"].str() != w.name || !w.to->xy.empty() || s["_sharedMesh"].isNull()) continue;
-          Mesh m = readMesh(read(s["_sharedMesh"].str(), MeshId, "Mesh"));
-          w.to->xy = m.xy;
-          w.to->rgba = m.rgba;
-          w.to->idx = m.idx;
-        }
-      }
+      for (auto& o : kv.second->objects)
+        if (o.classId == FontId && kv.second->name(o) == "OCRAStd")
+          writeFile(p.outDir + Prepare::kTitleFont, kv.second->read(o, "Font")["m_FontData"].str());
     for (const char* n : {"res/mipmap-xxxhdpi/app_icon.png", "res/mipmap-xxhdpi/app_icon.png"})
       if (!art.icon.w && apks.entry(n)) {
         SourcePtr s = apks.open(n);
         art.icon = decodePng(s->bytes(0, (size_t)s->size()));
       }
-    writeFile(p.outDir + Prepare::kScreen, encodePng(art.screen()));
+    writeFile(p.outDir + Prepare::kScreen, encodeIndexedPng(art.screen()));
     if (p.artReady) p.artReady();
     const std::string bubble = p.outDir + Prepare::kBubble;
     writeFile(bubble + "/icon0.png", encodeIndexedPng(art.bubbleIcon()));
@@ -481,7 +466,9 @@ struct Converter {
     writeFile(bubble + "/startup.png", encodeIndexedPng(art.gate()));
   }
 
-  void drawings() {
+  void drawings(Artwork& art) {
+    const std::map<std::string, Drawing*> wanted = {
+        {"bg_pc2", &art.night}, {"final_loop", &art.stag}, {"svg_classic_back", &art.back}, {"ui_reigns_logo", &art.logo}};
     OutFile blob(p.outDir + "/ui/meshes.bin");
     size_t off = 0;
     for (auto& kv : files)
@@ -498,6 +485,8 @@ struct Converter {
         const std::string mk = s["_sharedMesh"].str();
         if (mk.empty() || assets.o.count(mk)) continue;
         Mesh m = readMesh(read(mk, MeshId, "Mesh"));
+        auto w = wanted.find(s["m_Name"].str());
+        if (w != wanted.end() && w->second->xy.empty()) *w->second = {m.xy, m.rgba, m.idx};
         uint32_t n[2] = {(uint32_t)(m.xy.size() / 2), (uint32_t)m.idx.size()};
         std::string b((const char*)n, 8);
         b.append((const char*)m.xy.data(), m.xy.size() * 4);
@@ -690,11 +679,14 @@ struct Converter {
     step(0.04f);
     ObjectFile& gg = *files["globalgamemanagers.assets"];
     for (auto& o : gg.objects) if (o.classId == MonoScript) scripts[gg.key(o)] = gg.read(o, "MonoScript")["m_ClassName"].str();
-    artwork();
+    Artwork art;
+    drawings(art);
+    step(0.10f);
+    artwork(art);
     struct Part { const char* out; std::vector<const char*> from; bool prefabs; };
     const Part parts[] = {{"scene_reigns_mo", {"level2"}, false}, {"scene_reigns_mo_jp", {"level3"}, false},
                           {"prefabs", {"sharedassets1.assets", "sharedassets2.assets", "sharedassets0.assets"}, true}};
-    float v = 0.04f;
+    float v = 0.16f;
     for (auto& part : parts) {
       OutFile out(p.outDir + "/ui/" + part.out + ".json");
       out.write("{");
@@ -702,10 +694,8 @@ struct Converter {
       for (const char* n : part.from) sceneObjects(*files[n], out, first, part.prefabs);
       out.write("}");
       out.close();
-      step(v += 0.04f);
+      step(v += 0.03f);
     }
-    drawings();
-    step(0.24f);
     images();
     step(0.28f);
     fontFiles();

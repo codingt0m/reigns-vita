@@ -2,9 +2,17 @@
 
 Portage non officiel et gratuit de *Reigns*, le jeu de cartes de Nerial édité par Devolver Digital, pour PS Vita. Le jeu ne tourne pas dans un émulateur : son moteur a été réécrit pour la console, et il lit les images, les sons et les textes de **votre** copie Android.
 
-**Version 1.0** : **le jeu a été joué et testé sur une vraie PS Vita**, au fil de plusieurs séances : rendu, son, tactile, boutons, sauvegarde, menus et trophées. Il y tourne à 60 images par seconde. Seule l'installation à partir de votre APK, ajoutée ensuite, n'a été testée que sur PC et dans l'émulateur Vita3K. Si vous voyez un défaut, signalez-le.
+**Version 1.1** : **le jeu a été joué et testé sur une vraie PS Vita**, au fil de plusieurs séances : rendu, son, tactile, boutons, sauvegarde, menus et trophées. Il y tourne à 60 images par seconde. L'installation à partir de votre APK y a été testée aussi. Si vous voyez un défaut, signalez-le.
 
-*Les captures, faites sur une vraie PS Vita, seront ajoutées dans [docs/captures](docs/captures). Images du jeu © Nerial, Devolver Digital.*
+| Une carte | Le choix |
+|---|---|
+| ![Une carte et sa question](docs/captures/carte.png) | ![La carte inclinée montre la réponse](docs/captures/choix.png) |
+| **Le menu du royaume** | **Les paramètres** |
+| ![Le menu du royaume](docs/captures/royaume.png) | ![Les volumes, les voix et la langue](docs/captures/parametres.png) |
+| **La préparation, au premier lancement** | **La bulle** |
+| ![La préparation des données](docs/captures/installation.png) | ![L'écran de la bulle](docs/captures/livearea.png) |
+
+*Captures faites sur une vraie PS Vita. Images du jeu © Nerial, Devolver Digital.*
 
 ## Ce qui marche
 - Le jeu du début à la fin : les cartes, les règnes, les duels, les effets, le donjon et les fins.
@@ -32,9 +40,9 @@ Il faut aussi une PS Vita avec HENkaku ou h-encore, [VitaShell](https://github.c
    | `resources.resource` | 9 969 472 octets | `DBE18E11` |
 
    La taille de l'APK entier n'est pas donnée : elle peut changer d'une copie à l'autre, même avec un contenu identique.
-2. Téléchargez `Reigns-Vita-v1.0.0.vpk` dans les [Releases](../../releases) et installez-le avec VitaShell.
+2. Téléchargez `Reigns-Vita-v1.1.0.vpk` dans les [Releases](../../releases) et installez-le avec VitaShell.
 3. Copiez votre APK dans `ux0:data/Reigns/` (créez le dossier s'il n'existe pas). Son nom n'a pas d'importance. Si votre copie est en plusieurs fichiers `.apk`, copiez-les tous.
-4. Gardez 80 Mo libres sur la carte mémoire, puis lancez le jeu. Au premier démarrage, il prépare ses données et affiche l'avancement : comptez environ une minute. Il ne le fait qu'une fois.
+4. Gardez 80 Mo libres sur la carte mémoire, puis lancez le jeu. Au premier démarrage, il prépare ses données et affiche l'avancement : comptez environ 45 secondes. Il ne le fait qu'une fois.
 5. Quand le jeu a démarré, vous pouvez supprimer l'APK de la console.
 
 Si quelque chose manque, l'écran le dit : APK absent, mauvaise version, copie incomplète ou carte pleine. Corrigez, puis appuyez sur Croix pour réessayer.

@@ -43,6 +43,7 @@ class ObjectFile {
   std::string keyOf(int fileId, int64_t pathId) const;  // vide pour une référence nulle
   // Lit un objet selon la description nommée ; lève Damaged si les données ne correspondent pas.
   Json read(const Object& o, const char* layout);
+  std::string name(const Object& o);  // nom seul, pour les objets qui commencent par lui
 
  private:
   SourcePtr src_;

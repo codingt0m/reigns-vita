@@ -362,4 +362,11 @@ Json ObjectFile::read(const Object& o, const char* name) {
   return j;
 }
 
+std::string ObjectFile::name(const Object& o) {
+  uint32_t n = 0;
+  if (o.size < 4) return "";
+  src_->read(o.off, &n, 4);
+  return n <= 256 && n <= o.size - 4 ? src_->bytes(o.off + 4, n) : "";
+}
+
 }  // namespace reigns

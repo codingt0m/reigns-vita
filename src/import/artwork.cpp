@@ -81,6 +81,15 @@ class Canvas {
       if (n < 2) continue;
       if (cut[0].x > cut[1].x) std::swap(cut[0], cut[1]);
       int x0 = std::max(0, (int)std::ceil(cut[0].x - 0.5f)), x1 = std::min(W - 1, (int)std::ceil(cut[1].x - 0.5f) - 1);
+      if (x0 > x1) continue;
+      bool flat = cut[0].c[3] > 254.5f && cut[1].c[3] > 254.5f;
+      for (int k = 0; k < 3; k++) flat = flat && std::fabs(cut[0].c[k] - cut[1].c[k]) < 0.5f;
+      if (flat) {  // aplat opaque : le cas courant
+        const uint8_t v[3] = {(uint8_t)(cut[0].c[0] + 0.5f), (uint8_t)(cut[0].c[1] + 0.5f), (uint8_t)(cut[0].c[2] + 0.5f)};
+        uint8_t* d = &px_[((size_t)y * W + x0) * 3];
+        for (int x = x0; x <= x1; x++, d += 3) { d[0] = v[0]; d[1] = v[1]; d[2] = v[2]; }
+        continue;
+      }
       const float len = std::max(1e-6f, cut[1].x - cut[0].x);
       for (int x = x0; x <= x1; x++) {
         const float t = (x + 0.5f - cut[0].x) / len;
@@ -151,7 +160,13 @@ std::string encodeIndexedPng(const Picture& p) {
   std::map<uint32_t, uint32_t> count;
   const size_t n = (size_t)p.w * p.h;
   auto rgb = [&](size_t i) { return (uint32_t)p.rgba[4 * i] << 16 | (uint32_t)p.rgba[4 * i + 1] << 8 | p.rgba[4 * i + 2]; };
-  for (size_t i = 0; i < n; i++) count[rgb(i)]++;
+  for (size_t i = 0; i < n;) {  // par suites de pixels identiques
+    const uint32_t c = rgb(i);
+    size_t e = i + 1;
+    while (e < n && rgb(e) == c) e++;
+    count[c] += (uint32_t)(e - i);
+    i = e;
+  }
   std::vector<Shade> all;
   for (auto& kv : count) all.push_back({{(uint8_t)(kv.first >> 16), (uint8_t)(kv.first >> 8), (uint8_t)kv.first}, kv.second});
   // coupes médianes : la boîte la plus étendue, pondérée par ses pixels, est partagée jusqu'à 256 couleurs
@@ -197,9 +212,15 @@ std::string encodeIndexedPng(const Picture& p) {
   }
   std::string rows;
   rows.reserve(n + (size_t)p.h);
+  uint32_t last = rgb(0);
+  char lastIndex = (char)index[last];
   for (int y = 0; y < p.h; y++) {
     rows += '\0';
-    for (int x = 0; x < p.w; x++) rows += (char)index[rgb((size_t)y * p.w + x)];
+    for (int x = 0; x < p.w; x++) {
+      const uint32_t c = rgb((size_t)y * p.w + x);
+      if (c != last) { last = c; lastIndex = (char)index[c]; }
+      rows += lastIndex;
+    }
   }
   return indexedPng(p.w, p.h, palette, rows);
 }

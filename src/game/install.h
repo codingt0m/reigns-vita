@@ -27,8 +27,6 @@ class InstallScreen {
 
   explicit InstallScreen(Gfx& g) : gfx(g) {}
 
-  bool prepared = false;  // données préparées pendant ce lancement
-
   bool run();                     // vrai : données prêtes ; faux : le joueur quitte
   void loading(float progress);   // écran de chargement du jeu, sans l'afficher (voir swap)
 
