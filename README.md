@@ -34,7 +34,7 @@ Il faut aussi une PS Vita avec HENkaku ou h-encore, [VitaShell](https://github.c
    La taille de l'APK entier n'est pas donnée : elle peut changer d'une copie à l'autre, même avec un contenu identique.
 2. Téléchargez `Reigns-Vita-v1.0.0.vpk` dans les [Releases](../../releases) et installez-le avec VitaShell.
 3. Copiez votre APK dans `ux0:data/Reigns/` (créez le dossier s'il n'existe pas). Son nom n'a pas d'importance. Si votre copie est en plusieurs fichiers `.apk`, copiez-les tous.
-4. Gardez 80 Mo libres sur la carte mémoire, puis lancez le jeu. Au premier démarrage, il prépare ses données et affiche l'avancement. Il ne le fait qu'une fois.
+4. Gardez 80 Mo libres sur la carte mémoire, puis lancez le jeu. Au premier démarrage, il prépare ses données et affiche l'avancement : comptez environ une minute. Il ne le fait qu'une fois.
 5. Quand le jeu a démarré, vous pouvez supprimer l'APK de la console.
 
 Si quelque chose manque, l'écran le dit : APK absent, mauvaise version, copie incomplète ou carte pleine. Corrigez, puis appuyez sur Croix pour réessayer.
@@ -80,9 +80,9 @@ Ouvrez une [issue](../../issues) avec ce que vous faisiez et, si possible, une p
 - **Bibliothèques** : [VitaSDK](https://vitasdk.org), [vitaGL et vitaShaRK](https://github.com/Rinnegatamante) de Rinnegatamante, SDL2, et les bibliothèques [stb](https://github.com/nothings/stb) de Sean Barrett.
 - **Trophées** : NoTrpDrm, de Rinnegatamante.
 - **Sons** : tables d'en-têtes Vorbis de [vgmstream](https://github.com/vgmstream/vgmstream).
-- **Police** des écrans d'installation : [Alegreya](https://github.com/huertatipografica/Alegreya), sous licence SIL Open Font License.
+- **Police** des premiers écrans d'installation : [Share Tech Mono](https://fonts.google.com/specimen/Share+Tech+Mono), de Carrois Type Design, sous licence SIL Open Font License.
 
-L'icône, le fond et les trophées sont des dessins originaux.
+L'icône, le fond et les trophées livrés dans le VPK sont des dessins originaux. Au premier lancement, l'icône, le fond et l'écran de chargement sont remplacés par ceux que le programme compose avec les dessins de votre APK.
 
 ## Pour les curieux
 - `src/import/` : la lecture de l'APK et la préparation des données ;

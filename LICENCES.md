@@ -5,7 +5,7 @@ Le code de ce dépôt est sous licence MIT (voir LICENSE). Les composants ci-des
 | Composant | Où | Licence |
 |---|---|---|
 | stb_image, stb_image_write, stb_truetype, stb_rect_pack, stb_vorbis (Sean Barrett et contributeurs) | `src/third_party/stb` | MIT ou domaine public, texte à la fin de chaque fichier |
-| Alegreya (The Alegreya Project Authors), réduite aux caractères latins | `donnees/police.ttf` | SIL Open Font License 1.1, texte dans `donnees/OFL.txt` |
+| Share Tech Mono (Carrois Type Design, Ralph du Carrois) | `donnees/police.ttf` | SIL Open Font License 1.1, texte dans `donnees/OFL.txt` |
 | En-têtes de décodage Vorbis, repris des tables de vgmstream | `donnees/vorbis-setup.bin` | licence de vgmstream, ci-dessous |
 
 Le programme est lié à ces bibliothèques, fournies par le VitaSDK :

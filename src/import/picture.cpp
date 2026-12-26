@@ -4,6 +4,7 @@
 #include <cstring>
 
 #include "import/source.h"
+#include "third_party/stb/stb_image.h"
 #define STB_IMAGE_WRITE_IMPLEMENTATION
 #define STBI_WRITE_NO_STDIO
 #include "third_party/stb/stb_image_write.h"
@@ -156,6 +157,35 @@ std::string encodePng(const Picture& p) {
   std::string s((const char*)d, (size_t)n);
   std::free(d);
   return s;
+}
+
+Picture decodePng(const std::string& data) {
+  Picture p;
+  int n = 0;
+  if (stbi_uc* px = stbi_load_from_memory((const stbi_uc*)data.data(), (int)data.size(), &p.w, &p.h, &n, 4)) {
+    p.rgba.assign(px, px + (size_t)p.w * p.h * 4);
+    stbi_image_free(px);
+  } else {
+    p.w = p.h = 0;
+  }
+  return p;
+}
+
+std::string indexedPng(int w, int h, const std::string& palette, const std::string& rows) {
+  auto big = [](uint32_t v) { return std::string{(char)(v >> 24), (char)(v >> 16), (char)(v >> 8), (char)v}; };
+  std::string out("\x89PNG\r\n\x1a\n", 8);
+  auto chunk = [&](const std::string& body) {  // type sur quatre lettres, puis contenu
+    out += big((uint32_t)body.size() - 4) + body + big(crc32Update(0, body.data(), body.size()));
+  };
+  chunk("IHDR" + big((uint32_t)w) + big((uint32_t)h) + std::string("\x08\x03\0\0\0", 5));
+  chunk("PLTE" + palette);
+  int n = 0;
+  unsigned char* z = stbi_zlib_compress((unsigned char*)rows.data(), (int)rows.size(), &n, 8);
+  if (!z) throw ImportError(ImportError::Damaged, "écriture d'une image");
+  chunk("IDAT" + std::string((const char*)z, (size_t)n));
+  std::free(z);
+  chunk("IEND");
+  return out;
 }
 
 }  // namespace reigns

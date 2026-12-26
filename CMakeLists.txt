@@ -10,12 +10,12 @@ if(NOT CMAKE_BUILD_TYPE)
   set(CMAKE_BUILD_TYPE Release CACHE STRING "type de construction")
 endif()
 
-project(reigns_vita VERSION 1.0.0 LANGUAGES C CXX)
+project(reigns_vita VERSION 1.1.0 LANGUAGES C CXX)
 include("$ENV{VITASDK}/share/vita.cmake" REQUIRED)
 
 set(VITA_APP_NAME "Reigns")
 set(VITA_TITLEID "RGNS00001")
-set(VITA_VERSION "01.00")
+set(VITA_VERSION "01.10")
 set(VITA_MKSFOEX_FLAGS "${VITA_MKSFOEX_FLAGS} -d ATTRIBUTE2=12")  # paquet à trophées
 
 add_executable(reigns
@@ -39,6 +39,7 @@ add_executable(reigns
   src/game/specials.cpp
   src/game/stats.cpp
   src/game/trophies.cpp
+  src/import/artwork.cpp
   src/import/audio_bank.cpp
   src/import/picture.cpp
   src/import/prepare.cpp
@@ -56,7 +57,8 @@ target_link_libraries(reigns SDL2 vitaGL vitashark SceShaccCgExt mathneon taihen
   SceDisplay_stub SceSysmodule_stub ScePower_stub SceIme_stub SceNpTrophy_stub m
   # libpthread entière : libstdc++ n'appelle pthread_cond_* et pthread_once que par références faibles, qui ne
   # tirent pas leur objet de l'archive (sinon adresse 0 au premier condition_variable::notify/wait)
-  -Wl,--whole-archive pthread -Wl,--no-whole-archive)
+  -Wl,--whole-archive pthread -Wl,--no-whole-archive
+  "-Wl,-T,${CMAKE_SOURCE_DIR}/vita/reserve.ld")
 
 vita_create_self(eboot.bin reigns UNSAFE)
 vita_create_vpk(Reigns-Vita.vpk ${VITA_TITLEID} eboot.bin
@@ -67,7 +69,7 @@ vita_create_vpk(Reigns-Vita.vpk ${VITA_TITLEID} eboot.bin
   FILE vita/sce_sys/livearea/contents/startup.png sce_sys/livearea/contents/startup.png
   FILE vita/sce_sys/livearea/contents/template.xml sce_sys/livearea/contents/template.xml
   FILE vita/trophees/TROPHY.TRP sce_sys/trophy/RGNS00001_00/TROPHY.TRP
-  FILE donnees/chargement.png donnees/chargement.png
+  FILE donnees/fond.png donnees/fond.png
   FILE donnees/police.ttf donnees/police.ttf
   FILE donnees/vorbis-setup.bin donnees/vorbis-setup.bin
   FILE donnees/OFL.txt donnees/OFL.txt

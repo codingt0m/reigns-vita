@@ -15,7 +15,7 @@ class InstallScreen {
   enum Button { None, Retry, Quit };
 
   Gfx& gfx;
-  std::string appDir;    // fichiers livrés avec le programme (police, image de chargement, en-têtes Vorbis)
+  std::string appDir;    // fichiers livrés avec le programme (police, fond, en-têtes Vorbis)
   std::string userDir;   // dossier du joueur : APK
   std::string dataDir;   // données préparées
   bool french = false;   // sinon anglais
@@ -27,6 +27,8 @@ class InstallScreen {
 
   explicit InstallScreen(Gfx& g) : gfx(g) {}
 
+  bool prepared = false;  // données préparées pendant ce lancement
+
   bool run();                     // vrai : données prêtes ; faux : le joueur quitte
   void loading(float progress);   // écran de chargement du jeu, sans l'afficher (voir swap)
 
@@ -34,8 +36,10 @@ class InstallScreen {
   struct Line { std::string text; float size; uint32_t color; float gap; };
   std::string font_;
   Texture page_, art_;
+  bool gameArt_ = false;
+  void theme();
   void compose(const std::vector<Line>& lines);
-  void draw(const Texture& background, float progress);
+  void draw(float progress, bool text);
   void quad(unsigned tex, float x0, float y0, float x1, float y1, uint32_t color);
 };
 

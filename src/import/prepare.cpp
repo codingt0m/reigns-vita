@@ -11,6 +11,7 @@
 #include <set>
 #include <vector>
 
+#include "import/artwork.h"
 #include "import/audio_bank.h"
 #include "import/picture.h"
 #include "import/unity.h"
@@ -20,7 +21,7 @@ namespace reigns {
 namespace {
 
 // À augmenter quand le format des données préparées change : elles sont alors refaites.
-const int kFormat = 1;
+const int kFormat = 2;
 const char* kData = "assets/bin/Data/";
 
 [[noreturn]] void bad(const std::string& what) { throw ImportError(ImportError::Damaged, what); }
@@ -446,6 +447,40 @@ struct Converter {
     return s;
   }
 
+  // Écran de préparation, écran de chargement et bulle : faits en premier, pour être affichés aussitôt
+  void artwork() {
+    Artwork art;
+    struct { const char* name; Drawing* to; } wanted[] = {
+        {"bg_pc2", &art.night}, {"final_loop", &art.stag}, {"svg_classic_back", &art.back}, {"ui_reigns_logo", &art.logo}};
+    for (auto& kv : files)
+      for (auto& o : kv.second->objects) {
+        if (o.classId == FontId) {
+          Json f = kv.second->read(o, "Font");
+          if (f["m_Name"].str() == "OCRAStd") writeFile(p.outDir + Prepare::kTitleFont, f["m_FontData"].str());
+        }
+        if (o.classId != MonoBehaviour || scripts[scriptOf(*kv.second, o)] != "SVGAsset") continue;
+        Json s = kv.second->read(o, "SVGAsset");
+        for (auto& w : wanted) {
+          if (s["m_Name"].str() != w.name || !w.to->xy.empty() || s["_sharedMesh"].isNull()) continue;
+          Mesh m = readMesh(read(s["_sharedMesh"].str(), MeshId, "Mesh"));
+          w.to->xy = m.xy;
+          w.to->rgba = m.rgba;
+          w.to->idx = m.idx;
+        }
+      }
+    for (const char* n : {"res/mipmap-xxxhdpi/app_icon.png", "res/mipmap-xxhdpi/app_icon.png"})
+      if (!art.icon.w && apks.entry(n)) {
+        SourcePtr s = apks.open(n);
+        art.icon = decodePng(s->bytes(0, (size_t)s->size()));
+      }
+    writeFile(p.outDir + Prepare::kScreen, encodePng(art.screen()));
+    if (p.artReady) p.artReady();
+    const std::string bubble = p.outDir + Prepare::kBubble;
+    writeFile(bubble + "/icon0.png", encodeIndexedPng(art.bubbleIcon()));
+    writeFile(bubble + "/bg.png", encodeIndexedPng(art.bubble()));
+    writeFile(bubble + "/startup.png", encodeIndexedPng(art.gate()));
+  }
+
   void drawings() {
     OutFile blob(p.outDir + "/ui/meshes.bin");
     size_t off = 0;
@@ -655,6 +690,7 @@ struct Converter {
     step(0.04f);
     ObjectFile& gg = *files["globalgamemanagers.assets"];
     for (auto& o : gg.objects) if (o.classId == MonoScript) scripts[gg.key(o)] = gg.read(o, "MonoScript")["m_ClassName"].str();
+    artwork();
     struct Part { const char* out; std::vector<const char*> from; bool prefabs; };
     const Part parts[] = {{"scene_reigns_mo", {"level2"}, false}, {"scene_reigns_mo_jp", {"level3"}, false},
                           {"prefabs", {"sharedassets1.assets", "sharedassets2.assets", "sharedassets0.assets"}, true}};
@@ -715,7 +751,7 @@ void Prepare::run() {
   const int64_t space = freeSpace ? freeSpace() : -1;
   if (space >= 0 && space < kNeeded - std::max(0l, fileSize(outDir + "/audio.pak")))
     throw ImportError(ImportError::NoSpace, std::to_string((kNeeded + 1048575) / 1048576));
-  for (const char* d : {"", "/ui", "/ui/textures", "/ui/sprites", "/ui/fonts", "/texts"}) mkdir((outDir + d).c_str(), 0777);
+  for (const char* d : {"", "/bulle", "/ui", "/ui/textures", "/ui/sprites", "/ui/fonts", "/texts"}) mkdir((outDir + d).c_str(), 0777);
   Converter c(*this, apks);
   long pak = c.run();
   writeFile(outDir + "/pret.txt", "format " + std::to_string(kFormat) + " sons " + std::to_string(pak) + "\n");
