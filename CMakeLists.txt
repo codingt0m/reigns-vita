@@ -10,12 +10,12 @@ if(NOT CMAKE_BUILD_TYPE)
   set(CMAKE_BUILD_TYPE Release CACHE STRING "type de construction")
 endif()
 
-project(reigns_vita VERSION 1.1.0 LANGUAGES C CXX)
+project(reigns_vita VERSION 1.1.1 LANGUAGES C CXX)
 include("$ENV{VITASDK}/share/vita.cmake" REQUIRED)
 
 set(VITA_APP_NAME "Reigns")
 set(VITA_TITLEID "RGNS00001")
-set(VITA_VERSION "01.10")
+set(VITA_VERSION "01.11")
 set(VITA_MKSFOEX_FLAGS "${VITA_MKSFOEX_FLAGS} -d ATTRIBUTE2=12")  # paquet à trophées
 
 add_executable(reigns

@@ -1,6 +1,7 @@
 // Lecture des tables du jeu : cartes, conditions, conséquences, effets, objectifs, textes.
 #include <stdexcept>
 
+#include "core/french.h"
 #include "core/game.h"
 
 namespace reigns {
@@ -32,7 +33,13 @@ const std::vector<std::string>& specialNames() {
   return v;
 }
 
-std::vector<std::string> Game::tableLines(const std::string& name) { return split(load_(name), '\n'); }
+std::vector<std::string> Game::tableLines(const std::string& name) {
+  std::string table = load_(name);
+  if (lang == "fr")
+    for (const FrenchTableFix& f : kFrenchTables)
+      if (name == f.table) table = replaceAll(table, f.from, f.to);
+  return split(table, '\n');
+}
 
 std::string Game::treatCardText(const std::string& s) const {
   std::string r = replaceAll(s, "<*", "<color=#e2081e>");
@@ -246,10 +253,6 @@ static void fixCardTranslations(const std::string& lang, std::map<std::string, s
     auto it = dict.find(intToString(id));
     if (it != dict.end()) it->second[k] = text;
   };
-  auto swap = [&](int id, int k, const std::string& from, const std::string& to) {
-    auto it = dict.find(intToString(id));
-    if (it != dict.end()) it->second[k] = replaceAll(it->second[k], from, to);
-  };
   auto no = [&](int id) {
     auto it = dict.find(intToString(id));
     return it != dict.end() ? it->second[2] : std::string();
@@ -276,14 +279,14 @@ static void fixCardTranslations(const std::string& lang, std::map<std::string, s
       size_t end = q.find('!');
       if (end != std::string::npos) q = q.substr(0, end + 1) + " Ce lancer vous convient ?";
     }
-    swap(226, 0, "l'Est", "l'Ouest");
     set(370, 2, "Peu m'importe");
     set(571, 1, "Une silhouette encapuchonnée ?");
     set(627, 0, "<i>Une porte se dessine peut-être sur votre droite.</i>");
-    swap(670, 0, "(singing)", "(chantant)");
-    swap(671, 0, "(singing)", "(chantant)");
     set(807, 1, "<i>Rire</i>");
-    swap(908, 0, "Sud-Sud-Est", "Ouest-Sud-Ouest");
+    for (const FrenchCardFix& f : kFrenchCards) {
+      auto it = dict.find(intToString(f.card));
+      if (it != dict.end()) it->second[f.text] = replaceAll(it->second[f.text], f.from, f.to);
+    }
   }
 }
 

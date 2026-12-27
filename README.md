@@ -22,7 +22,7 @@ Portage non officiel et gratuit de *Reigns*, le jeu de cartes de Nerial édité 
 - La sauvegarde automatique, à chaque carte. À la relance, vous retrouvez la même carte.
 - 63 trophées, avec le greffon NoTrpDrm (voir plus bas).
 
-En français, quelques traductions fautives du jeu mobile sont corrigées.
+En français, une centaine de textes du jeu mobile sont corrigés : contresens, incohérences et fautes.
 
 Ce qui manque par rapport au jeu mobile : la vidéo d'avertissement au démarrage, le halo lumineux de la visite du diable, quelques filtres sonores et le classement en ligne.
 
@@ -40,7 +40,7 @@ Il faut aussi une PS Vita avec HENkaku ou h-encore, [VitaShell](https://github.c
    | `resources.resource` | 9 969 472 octets | `DBE18E11` |
 
    La taille de l'APK entier n'est pas donnée : elle peut changer d'une copie à l'autre, même avec un contenu identique.
-2. Téléchargez `Reigns-Vita-v1.1.0.vpk` dans les [Releases](../../releases) et installez-le avec VitaShell.
+2. Téléchargez `Reigns-Vita-v1.1.1.vpk` dans les [Releases](../../releases) et installez-le avec VitaShell.
 3. Copiez votre APK dans `ux0:data/Reigns/` (créez le dossier s'il n'existe pas). Son nom n'a pas d'importance. Si votre copie est en plusieurs fichiers `.apk`, copiez-les tous.
 4. Gardez 80 Mo libres sur la carte mémoire, puis lancez le jeu. Au premier démarrage, il prépare ses données et affiche l'avancement : comptez environ 45 secondes. Il ne le fait qu'une fois.
 5. Quand le jeu a démarré, vous pouvez supprimer l'APK de la console.
@@ -90,7 +90,7 @@ Ouvrez une [issue](../../issues) avec ce que vous faisiez et, si possible, une p
 - **Sons** : tables d'en-têtes Vorbis de [vgmstream](https://github.com/vgmstream/vgmstream).
 - **Police** des premiers écrans d'installation : [Share Tech Mono](https://fonts.google.com/specimen/Share+Tech+Mono), de Carrois Type Design, sous licence SIL Open Font License.
 
-L'icône, le fond et les trophées livrés dans le VPK sont des dessins originaux. Au premier lancement, l'icône, le fond et l'écran de chargement sont remplacés par ceux que le programme compose avec les dessins de votre APK.
+L'icône, le fond et les trophées livrés dans le VPK sont des dessins originaux. Au premier lancement, l'icône, le fond et l'écran de chargement sont remplacés par ceux que le programme compose avec les dessins de votre APK. La nouvelle icône peut demander un redémarrage de la console pour apparaître sur l'écran d'accueil.
 
 ## Pour les curieux
 - `src/import/` : la lecture de l'APK et la préparation des données ;
