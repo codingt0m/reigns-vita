@@ -2,7 +2,11 @@
 
 Portage non officiel et gratuit de *Reigns*, le jeu de cartes de Nerial édité par Devolver Digital, pour PS Vita. Le jeu ne tourne pas dans un émulateur : son moteur a été réécrit pour la console, et il lit les images, les sons et les textes de **votre** copie Android.
 
-**Version 1.1** : **le jeu a été joué et testé sur une vraie PS Vita**, au fil de plusieurs séances : rendu, son, tactile, boutons, sauvegarde, menus et trophées. Il y tourne à 60 images par seconde. L'installation à partir de votre APK y a été testée aussi. Si vous voyez un défaut, signalez-le.
+### [⬇ Télécharger Reigns-Vita-v1.1.1.vpk](https://github.com/codingt0m/reigns-vita/releases/download/v1.1.1/Reigns-Vita-v1.1.1.vpk)
+
+Il vous faut ce fichier et **votre propre APK** de *Reigns* pour Android, version 2.0.88. L'APK n'est pas fourni. Rien à compiler, rien à préparer sur PC. [Voir l'installation](#installation).
+
+**Version 1.1.1** : **le jeu a été joué et testé sur une vraie PS Vita**, au fil de plusieurs séances : rendu, son, tactile, boutons, sauvegarde, menus et trophées. Il y tourne à 60 images par seconde. L'installation à partir de votre APK y a été testée aussi. Si vous voyez un défaut, signalez-le.
 
 | Une carte | Le choix |
 |---|---|
@@ -29,7 +33,10 @@ Ce qui manque par rapport au jeu mobile : la vidéo d'avertissement au démarrag
 ## Installation
 **Aucun fichier du jeu n'est fourni.** Il faut votre propre copie de *Reigns* pour Android, **version 2.0.88**, sous forme d'APK. Sans elle, le portage affiche un message et s'arrête là.
 
-Il faut aussi une PS Vita avec HENkaku ou h-encore, [VitaShell](https://github.com/TheOfficialFloW/VitaShell), et `libshacccg.suprx` dans `ur0:data/`, comme pour la plupart des portages.
+Il faut aussi :
+- une PS Vita avec HENkaku, h-encore ou Ensō, et [VitaShell](https://github.com/TheOfficialFloW/VitaShell) ;
+- l'option « Activer les homebrews non sûrs » (*Enable Unsafe Homebrew*) cochée dans les réglages HENkaku ;
+- `libshacccg.suprx` dans `ur0:data/`, comme pour la plupart des portages. [ShaRKBR33D](https://github.com/Rinnegatamante/ShaRKBR33D) l'installe depuis la console.
 
 1. Vérifiez votre APK. Ouvrez-le avec 7-Zip, allez dans `assets/bin/Data` et comparez ces trois fichiers :
 
@@ -45,7 +52,12 @@ Il faut aussi une PS Vita avec HENkaku ou h-encore, [VitaShell](https://github.c
 4. Gardez 80 Mo libres sur la carte mémoire, puis lancez le jeu. Au premier démarrage, il prépare ses données et affiche l'avancement : comptez environ 45 secondes. Il ne le fait qu'une fois.
 5. Quand le jeu a démarré, vous pouvez supprimer l'APK de la console.
 
-Si quelque chose manque, l'écran le dit : APK absent, mauvaise version, copie incomplète ou carte pleine. Corrigez, puis appuyez sur Croix pour réessayer.
+Si quelque chose manque, l'écran le dit : APK absent, mauvaise version, copie incomplète ou carte pleine. Corrigez, puis appuyez sur Croix pour réessayer. Si le jeu se ferme avant d'afficher quoi que ce soit, vérifiez `libshacccg.suprx` et l'option des homebrews non sûrs.
+
+### Mise à jour et sauvegarde
+Pour passer à une nouvelle version, installez son VPK par-dessus l'ancien : la sauvegarde est gardée. Si une version demande de préparer les données de nouveau, remettez l'APK dans le dossier.
+
+La sauvegarde est le fichier `ux0:data/Reigns/save.json`. Gardez-en une copie avant de supprimer ce dossier. Pour tout désinstaller, supprimez la bulle, puis le dossier `ux0:data/Reigns/`.
 
 ### Trophées
 Ils demandent le greffon [NoTrpDrm](https://github.com/Rinnegatamante/NoTrpDrm). Sans lui, le jeu fonctionne, mais sans trophées.
@@ -54,7 +66,7 @@ Ils demandent le greffon [NoTrpDrm](https://github.com/Rinnegatamante/NoTrpDrm).
 2. Ajoutez la ligne `ur0:tai/NoTrpDrm.suprx` sous `*main` dans `ur0:tai/config.txt`.
 3. Redémarrez la console, puis lancez le jeu.
 
-Les trophées ont été testés sur la console et fonctionnent. Leurs icônes et leurs textes ont été refaits pour cette version : cette nouvelle liste s'installe dans l'émulateur, elle est à retester sur console.
+Les trophées ont été testés sur une vraie PS Vita et fonctionnent.
 
 ## Commandes
 | | En jeu | Dans les menus |
@@ -70,7 +82,7 @@ Les trophées ont été testés sur la console et fonctionnent. Leurs icônes et
 Les volumes, les voix, la langue et la remise à zéro de la partie sont dans les paramètres.
 
 ## Construction
-Il faut le [VitaSDK](https://vitasdk.org), avec la variable `VITASDK` définie, et CMake. Aucun fichier du jeu n'est nécessaire.
+Inutile pour jouer. Il faut CMake et le [VitaSDK](https://vitasdk.org) avec ses bibliothèques (dont vitaGL, vitaShaRK, SceShaccCgExt, SDL2, math-neon et taiHEN), et la variable `VITASDK` définie. Aucun fichier du jeu n'est nécessaire.
 
 ```
 cmake -S . -B build
@@ -97,7 +109,8 @@ L'icône, le fond et les trophées livrés dans le VPK sont des dessins originau
 - `src/core/` : les règles du jeu ;
 - `src/engine/` : l'affichage, le texte et le son ;
 - `src/game/` : les écrans, les menus et les trophées ;
-- `donnees/` et `vita/` : les fichiers livrés dans le VPK.
+- `donnees/` et `vita/` : les fichiers livrés dans le VPK ;
+- `licences/` : le texte des licences des bibliothèques.
 
 ## Licence
 Le code de ce dépôt est sous licence MIT (voir [LICENSE](LICENSE)). Elle ne couvre ni le jeu, ses images, ses sons et ses textes, ni les captures. Les bibliothèques et la police gardent leurs propres licences (voir [LICENCES.md](LICENCES.md)).

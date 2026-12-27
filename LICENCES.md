@@ -18,6 +18,8 @@ Le programme est lié à ces bibliothèques, fournies par le VitaSDK :
 | [SDL2](https://www.libsdl.org) | zlib |
 | [taiHEN](https://github.com/yifanlu/taiHEN) (interface), math-neon | MIT |
 
+Le texte de ces licences est dans le dossier [`licences`](https://github.com/codingt0m/reigns-vita/tree/main/licences) : LGPL 3.0 (avec la GPL 3.0 qu'elle complète) et LGPL 2.1.
+
 Le code source complet et les instructions de construction de ce dépôt permettent de relier le programme à une version modifiée de ces bibliothèques.
 
 ## vgmstream

@@ -74,4 +74,7 @@ vita_create_vpk(Reigns-Vita.vpk ${VITA_TITLEID} eboot.bin
   FILE donnees/vorbis-setup.bin donnees/vorbis-setup.bin
   FILE donnees/OFL.txt donnees/OFL.txt
   FILE LICENCES.md donnees/LICENCES.md
+  FILE licences/GPL-3.0.txt donnees/licences/GPL-3.0.txt
+  FILE licences/LGPL-3.0.txt donnees/licences/LGPL-3.0.txt
+  FILE licences/LGPL-2.1.txt donnees/licences/LGPL-2.1.txt
 )
