@@ -1,5 +1,7 @@
 # Reigns (PS Vita) – Portage non officiel
 
+**Français** · [English](README.en.md)
+
 Portage non officiel et gratuit de *Reigns*, le jeu de cartes de Nerial édité par Devolver Digital, pour PS Vita. Le jeu ne tourne pas dans un émulateur : son moteur a été réécrit pour la console, et il lit les images, les sons et les textes de **votre** copie Android.
 
 ### [⬇ Télécharger Reigns-Vita-v1.1.1.vpk](https://github.com/codingt0m/reigns-vita/releases/download/v1.1.1/Reigns-Vita-v1.1.1.vpk)
@@ -38,21 +40,30 @@ Il faut aussi :
 - l'option « Activer les homebrews non sûrs » (*Enable Unsafe Homebrew*) cochée dans les réglages HENkaku ;
 - `libshacccg.suprx` dans `ur0:data/`, comme pour la plupart des portages. [ShaRKBR33D](https://github.com/Rinnegatamante/ShaRKBR33D) l'installe depuis la console.
 
-1. Vérifiez votre APK. Ouvrez-le avec 7-Zip, allez dans `assets/bin/Data` et comparez ces trois fichiers :
+1. Téléchargez `Reigns-Vita-v1.1.1.vpk` dans les [Releases](../../releases) et installez-le avec VitaShell.
+2. Copiez votre APK dans `ux0:data/Reigns/` (créez le dossier s'il n'existe pas). Son nom n'a pas d'importance. Si votre copie est en plusieurs fichiers `.apk`, copiez-les tous.
+3. Gardez 80 Mo libres sur la carte mémoire, puis lancez le jeu. Au premier démarrage, il prépare ses données et affiche l'avancement : comptez environ 45 secondes. Il ne le fait qu'une fois.
+4. Quand le jeu a démarré, vous pouvez supprimer l'APK de la console.
+
+### Récupérer l'APK de votre téléphone
+Si *Reigns* est installé sur votre téléphone Android, vous pouvez en tirer l'APK depuis un PC avec [adb](https://developer.android.com/tools/adb), une fois le débogage USB activé :
+
+```
+adb shell pm path com.devolver.reigns
+```
+
+La commande affiche un ou plusieurs chemins. Récupérez chaque fichier avec `adb pull`, suivi du chemin sans le mot `package:`. La version du jeu se lit dans les paramètres Android, à la page de l'application : il faut la 2.0.88.
+
+### En cas de problème
+- **Un message s'affiche** : il dit ce qui manque (APK absent, mauvaise version, copie incomplète ou carte pleine). Corrigez, puis appuyez sur Croix pour réessayer.
+- **Le jeu se ferme avant d'afficher quoi que ce soit** : vérifiez `libshacccg.suprx` et l'option des homebrews non sûrs.
+- **L'APK est refusé** : ouvrez-le sur PC avec 7-Zip, allez dans `assets/bin/Data` et comparez ces trois fichiers. La taille de l'APK entier peut changer d'une copie à l'autre, même avec un contenu identique.
 
    | Fichier | Taille | CRC32 |
    |---|---|---|
    | `data.unity3d` | 18 404 701 octets | `4FB19BBF` |
    | `sharedassets0.resource` | 36 171 237 octets | `B196493C` |
    | `resources.resource` | 9 969 472 octets | `DBE18E11` |
-
-   La taille de l'APK entier n'est pas donnée : elle peut changer d'une copie à l'autre, même avec un contenu identique.
-2. Téléchargez `Reigns-Vita-v1.1.1.vpk` dans les [Releases](../../releases) et installez-le avec VitaShell.
-3. Copiez votre APK dans `ux0:data/Reigns/` (créez le dossier s'il n'existe pas). Son nom n'a pas d'importance. Si votre copie est en plusieurs fichiers `.apk`, copiez-les tous.
-4. Gardez 80 Mo libres sur la carte mémoire, puis lancez le jeu. Au premier démarrage, il prépare ses données et affiche l'avancement : comptez environ 45 secondes. Il ne le fait qu'une fois.
-5. Quand le jeu a démarré, vous pouvez supprimer l'APK de la console.
-
-Si quelque chose manque, l'écran le dit : APK absent, mauvaise version, copie incomplète ou carte pleine. Corrigez, puis appuyez sur Croix pour réessayer. Si le jeu se ferme avant d'afficher quoi que ce soit, vérifiez `libshacccg.suprx` et l'option des homebrews non sûrs.
 
 ### Mise à jour et sauvegarde
 Pour passer à une nouvelle version, installez son VPK par-dessus l'ancien : la sauvegarde est gardée. Si une version demande de préparer les données de nouveau, remettez l'APK dans le dossier.
